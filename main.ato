@@ -1,4 +1,14 @@
-"""Brand new atopile project!"""
+"""
+RFID-LoRa Fuel Delivery Authentication System
 
-module App:
-    pass
+Two separate boards:
+  - SenderBoard: Battery-powered RFID reader + LoRa transmitter (on fuel nozzle)
+  - ReceiverBoard: USB-powered LoRa receiver + USB serial (at dispenser)
+
+Build targets:
+  ato build --target sender
+  ato build --target receiver
+"""
+
+from "sender.ato" import SenderBoard
+from "receiver.ato" import ReceiverBoard

@@ -1,0 +1,171 @@
+(footprint "Torex_Semicon_XC6206P332MR_G:SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR"
+    (layer "F.Cu")
+    (descr "")
+    (version 20241229)
+    (generator "faebryk")
+    (generator_version "v5")
+    (tedit "5DC5F6A4")
+    (property "Reference" "REF**"
+        (at 0 -4.95 0)
+        (layer "F.SilkS")
+        (hide no)
+        (uuid "aab3a59e-b521-4a8b-9e71-3ec1f26fc0bd")
+        (effects
+            (font
+                (size 1 1)
+                (thickness 0.15)
+            )
+        )
+    )
+    (property "Value" "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR"
+        (at 0 4.95 0)
+        (layer "F.Fab")
+        (hide no)
+        (uuid "abe15554-55e3-44ec-b581-32e533225522")
+        (effects
+            (font
+                (size 1 1)
+                (thickness 0.15)
+            )
+        )
+    )
+    (property "checksum" "838f3c65f8a14bbc5c2fbd55cf9ecc011411191f978c1f3b81305b9220afe875"
+        (at 0 0 0)
+        (layer "User.9")
+        (hide no)
+        (uuid "1c50a380-e9bc-4765-96ba-649970835c42")
+        (effects
+            (font
+                (size 0.125 0.125)
+                (thickness 0.01875)
+            )
+            (hide yes)
+        )
+    )
+    (attr smd)
+    (fp_line
+        (start 0.88 -1.54)
+        (end -0.88 -1.54)
+        (stroke
+            (width 0.15)
+            (type solid)
+        )
+        (layer "F.SilkS")
+        (uuid "39680d65-04f2-4812-8b23-2f4025ae6dea")
+    )
+    (fp_line
+        (start -0.88 -1.54)
+        (end -0.88 -0.49)
+        (stroke
+            (width 0.15)
+            (type solid)
+        )
+        (layer "F.SilkS")
+        (uuid "b9a68ebe-6bbe-48ca-984b-001580e7387d")
+    )
+    (fp_line
+        (start 0.88 1.54)
+        (end -0.88 1.54)
+        (stroke
+            (width 0.15)
+            (type solid)
+        )
+        (layer "F.SilkS")
+        (uuid "c0483e53-fa56-4a5a-beae-4a908d95e528")
+    )
+    (fp_line
+        (start -0.88 1.54)
+        (end -0.88 0.49)
+        (stroke
+            (width 0.15)
+            (type solid)
+        )
+        (layer "F.SilkS")
+        (uuid "fa94c4a3-ea4b-4a03-8f7b-0f8d94117932")
+    )
+    (fp_line
+        (start 0.88 -0.46)
+        (end 0.88 0.46)
+        (stroke
+            (width 0.15)
+            (type solid)
+        )
+        (layer "F.SilkS")
+        (uuid "d595de48-c232-48e3-b08b-96e8812c84a1")
+    )
+    (fp_circle
+        (center 1.4 1.46)
+        (end 1.43 1.46)
+        (stroke
+            (width 0.06)
+            (type solid)
+        )
+        (fill no)
+        (layer "F.Fab")
+        (uuid "a6dc3aed-fc91-49d3-9d84-fce994d60120")
+    )
+    (fp_circle
+        (center 1.65 0.95)
+        (end 1.75 0.95)
+        (stroke
+            (width 0.2)
+            (type solid)
+        )
+        (fill no)
+        (layer "Cmts.User")
+        (uuid "2d172bd8-72aa-4612-a232-327fb516b338")
+    )
+    (fp_text user "%R"
+        (at 0 0 0)
+        (layer "F.Fab")
+        (uuid "3800dfe7-3fa9-4baf-80d1-991b53124431")
+        (effects
+            (font
+                (size 1 1)
+                (thickness 0.15)
+            )
+        )
+        (unlocked no)
+    )
+    (fp_text user "${REFERENCE}"
+        (at 0 -4.95 0)
+        (layer "F.SilkS")
+        (uuid "aab3a59e-b521-4a8b-9e71-3ec1f26fc0bd")
+        (effects
+            (font
+                (size 1 1)
+                (thickness 0.15)
+            )
+        )
+        (unlocked no)
+    )
+    (pad "1" smd rect
+        (at 1.24 0.95 0)
+        (size 1.07 0.6)
+        (layers "F.Cu" "F.Paste" "F.Mask")
+        (uuid "1eddd7ce-23dc-4595-95a3-b163d99ebe52")
+    )
+    (pad "2" smd rect
+        (at 1.24 -0.95 0)
+        (size 1.07 0.6)
+        (layers "F.Cu" "F.Paste" "F.Mask")
+        (uuid "dc8a684d-8e47-435b-8581-064f11815e45")
+    )
+    (pad "3" smd rect
+        (at -1.24 0 0)
+        (size 1.07 0.6)
+        (layers "F.Cu" "F.Paste" "F.Mask")
+        (uuid "62617b0d-ac08-40b8-965c-867b95fd0d82")
+    )
+    (model "${KIPRJMOD}/../../parts/Torex_Semicon_XC6206P332MR_G/SOT-23-3L_L2.9-W1.6-H1.1-LS2.8-P0.95.step"
+        (offset
+            (xyz 0 0 0)
+        )
+        (scale
+            (xyz 1 1 1)
+        )
+        (rotate
+            (xyz 0 0 270)
+        )
+    )
+)

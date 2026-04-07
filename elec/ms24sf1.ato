@@ -1,0 +1,165 @@
+"""
+MS24SF1 LoRa+BLE Combo Module (nRF52840 + SX1262)
+Manufacturer: Minew (Shenzhen Minewsemi Co., Ltd.)
+
+27x23.5x2.8mm castellated module, 48 pads on 3 sides.
+Operating voltage: 1.7V - 3.6V (recommend 3.3V for RF)
+LoRa: 150-960MHz (default 868MHz), +22dBm TX, -146dBm RX
+BLE 5.3: 2.4GHz, +8dBm TX, -96dBm RX
+
+NOTE: Pin numbers below are mapped from the datasheet pin diagram (page 6).
+      Verify against the physical module before PCB fabrication.
+
+Internal SX1262 SPI pins (DO NOT use for external connections):
+  P0.12, P0.15, P0.16, P0.17, P0.19, P0.20, P0.21, P0.22,
+  P1.02, P1.04, P1.07
+"""
+
+#pragma experiment("TRAITS")
+import has_designator_prefix
+import is_atomic_part
+
+import ElectricPower
+import ElectricSignal
+import Capacitor
+
+component MS24SF1_package:
+    """MinewSemi MS24SF1 nRF52840+SX1262 LoRa BLE Module"""
+
+    trait is_atomic_part<manufacturer="Minew", partnumber="MS24SF1", footprint="MS24SF1.kicad_mod", symbol="MS24SF1.kicad_sym">
+    trait has_designator_prefix<prefix="U">
+
+    # Left side (top to bottom, pins 1-16)
+    signal GND ~ pin 1
+    signal SWDIO ~ pin 2
+    signal SWDCLK ~ pin 3
+    signal P0_10 ~ pin 4
+    signal P0_09 ~ pin 5
+    signal P1_10 ~ pin 6
+    signal P1_13 ~ pin 7
+    signal P0_02 ~ pin 8
+    signal P0_03 ~ pin 9
+    signal P0_28 ~ pin 10
+    signal P0_05 ~ pin 11
+    signal P1_12 ~ pin 12
+    signal P1_11 ~ pin 13
+    signal P1_14 ~ pin 14
+    signal P1_15 ~ pin 15
+    signal P1_08 ~ pin 16
+
+    # Bottom (left to right, pins 17-32)
+    signal VCC ~ pin 17
+    signal P0_29 ~ pin 18
+    signal P0_06 ~ pin 19
+    signal P0_31 ~ pin 20
+    signal VBUS ~ pin 21
+    signal DN ~ pin 22
+    signal DP ~ pin 23
+    signal P0_04 ~ pin 24
+    signal P0_07 ~ pin 25
+    signal P0_25 ~ pin 26
+    signal P0_27 ~ pin 27
+    signal P0_26 ~ pin 28
+    signal P0_30 ~ pin 29
+    signal P0_24 ~ pin 30
+    VCC ~ pin 31
+    GND ~ pin 32
+
+    # Right side (bottom to top, pins 33-48)
+    signal P0_08 ~ pin 33
+    signal P1_09 ~ pin 34
+    signal P0_13 ~ pin 35
+    signal P0_14 ~ pin 36
+    signal P0_18 ~ pin 37
+    signal P0_23 ~ pin 38
+    signal P0_11 ~ pin 39
+    signal P1_01 ~ pin 40
+    signal P1_03 ~ pin 41
+    signal P1_00 ~ pin 42
+    signal P1_06 ~ pin 43
+    signal P1_05 ~ pin 44
+    GND ~ pin 45
+    GND ~ pin 46
+    GND ~ pin 47
+    GND ~ pin 48
+
+
+module MS24SF1:
+    """MS24SF1 module with decoupling and power interfaces"""
+
+    ic = new MS24SF1_package
+
+    # Power interface (1.7V - 3.6V)
+    power = new ElectricPower
+    power.vcc ~ ic.VCC
+    power.gnd ~ ic.GND
+
+    # USB power (for VBUS detection)
+    usb_vbus = new ElectricSignal
+    usb_vbus.line ~ ic.VBUS
+
+    # USB data
+    signal usb_dp ~ ic.DP
+    signal usb_dm ~ ic.DN
+
+    # SWD programming
+    signal swdio ~ ic.SWDIO
+    signal swdclk ~ ic.SWDCLK
+
+    # Reset (active low, active on P0.18)
+    signal reset ~ ic.P0_18
+
+    # UART signals (directly exposed nRF52840 GPIOs)
+    signal uart_tx ~ ic.P0_06
+    signal uart_rx ~ ic.P0_08
+
+    # GPIO for boost converter enable
+    signal gpio_boost_en ~ ic.P0_24
+
+    # GPIO for status LED
+    signal gpio_led ~ ic.P0_13
+
+    # Decoupling capacitors
+    c_100n = new Capacitor
+    c_100n.capacitance = 100nF +/- 20%
+    c_100n.max_voltage = 10V
+    c_100n.package = "C0402"
+    power ~ c_100n.power
+
+    c_10u = new Capacitor
+    c_10u.capacitance = 10uF +/- 20%
+    c_10u.max_voltage = 10V
+    c_10u.package = "C0603"
+    power ~ c_10u.power
+
+    # Expose all remaining GPIOs for flexibility
+    signal p0_02 ~ ic.P0_02
+    signal p0_03 ~ ic.P0_03
+    signal p0_04 ~ ic.P0_04
+    signal p0_05 ~ ic.P0_05
+    signal p0_07 ~ ic.P0_07
+    signal p0_09 ~ ic.P0_09
+    signal p0_10 ~ ic.P0_10
+    signal p0_11 ~ ic.P0_11
+    signal p0_14 ~ ic.P0_14
+    signal p0_23 ~ ic.P0_23
+    signal p0_25 ~ ic.P0_25
+    signal p0_26 ~ ic.P0_26
+    signal p0_27 ~ ic.P0_27
+    signal p0_28 ~ ic.P0_28
+    signal p0_29 ~ ic.P0_29
+    signal p0_30 ~ ic.P0_30
+    signal p0_31 ~ ic.P0_31
+    signal p1_00 ~ ic.P1_00
+    signal p1_01 ~ ic.P1_01
+    signal p1_03 ~ ic.P1_03
+    signal p1_05 ~ ic.P1_05
+    signal p1_06 ~ ic.P1_06
+    signal p1_08 ~ ic.P1_08
+    signal p1_09 ~ ic.P1_09
+    signal p1_10 ~ ic.P1_10
+    signal p1_11 ~ ic.P1_11
+    signal p1_12 ~ ic.P1_12
+    signal p1_13 ~ ic.P1_13
+    signal p1_14 ~ ic.P1_14
+    signal p1_15 ~ ic.P1_15

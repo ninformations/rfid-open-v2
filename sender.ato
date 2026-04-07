@@ -1,0 +1,75 @@
+"""
+RFID-LoRa Sender Board
+Mounted on fuel nozzle, battery-powered (LiSOCl2 3.6V)
+Reads RFID tags via RDM6300 and transmits over LoRa via MS24SF1
+
+Power architecture:
+  LiSOCl2 3.6V -> XC6206 LDO -> 3.3V -> MS24SF1
+  LiSOCl2 3.6V -> MT3608 Boost (EN from P0.24) -> 5V -> RDM6300
+
+Communication:
+  RDM6300 UART (9600, 5V) <-> Level Shifter <-> MS24SF1 UART (3.3V)
+  MS24SF1 <-> LoRa 868MHz <-> Receiver
+
+Idle current: ~6uA (XC6206 Iq + MS24SF1 sleep + MT3608 shutdown)
+Active current: ~180mA (MS24SF1 LoRa TX + RDM6300 reading)
+"""
+
+from "elec/ms24sf1.ato" import MS24SF1
+from "elec/rdm6300.ato" import RDM6300
+from "elec/ldo_xc6206.ato" import LDO_XC6206_3V3
+from "elec/boost_5v.ato" import BoostConverter5V
+from "elec/level_shifter.ato" import UARTLevelShifter
+from "elec/led.ato" import StatusLED
+from "elec/swd.ato" import SWDHeader
+from "elec/battery.ato" import BatteryConnector
+
+module SenderBoard:
+    """RFID-LoRa Sender: battery-powered RFID reader with LoRa transmitter"""
+
+    # === Core Modules ===
+    mcu = new MS24SF1
+    rfid = new RDM6300
+    ldo = new LDO_XC6206_3V3
+    boost = new BoostConverter5V
+    uart_shift = new UARTLevelShifter
+    led = new StatusLED
+    swd = new SWDHeader
+    battery = new BatteryConnector
+
+    # === Power Chain ===
+    # Battery (3.6V) -> LDO -> 3.3V -> MS24SF1
+    battery.power ~ ldo.power_in
+    ldo.power_out ~ mcu.power
+
+    # Battery (3.6V) -> Boost (EN from GPIO) -> 5V -> RDM6300
+    battery.power ~ boost.power_in
+    boost.power_out ~ rfid.power
+
+    # Boost enable controlled by MS24SF1 GPIO P0.24
+    mcu.gpio_boost_en ~ boost.enable
+
+    # === UART with Level Shifting ===
+    # MS24SF1 TX (P0.06, 3.3V) -> direct -> RDM6300 RX (5V input)
+    mcu.uart_tx ~ uart_shift.lv_tx
+    uart_shift.hv_rx ~ rfid.rx
+
+    # RDM6300 TX (5V) -> voltage divider -> MS24SF1 RX (P0.08, 3.3V)
+    rfid.tx ~ uart_shift.hv_tx
+    uart_shift.lv_rx ~ mcu.uart_rx
+
+    # Level shifter ground reference
+    uart_shift.gnd ~ battery.power.gnd
+
+    # === Status LED ===
+    # GPIO P0.13 drives LED
+    mcu.gpio_led ~ led.input
+    led.power ~ mcu.power
+
+    # === SWD Programming Header ===
+    swd.swdio ~ mcu.swdio
+    swd.swdclk ~ mcu.swdclk
+    swd.reset ~ mcu.reset
+    swd.power ~ mcu.power
+
+    # LoRa antenna: MS24SF1 has onboard U.FL/IPEX connector — no external antenna connector needed

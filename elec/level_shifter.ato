@@ -1,0 +1,45 @@
+"""
+UART Level Shifter (Sender Board)
+5V (RDM6300) <-> 3.3V (MS24SF1) using resistor divider
+
+RX path (5V -> 3.3V): Resistor divider 100k+200k
+  Vout = 5V * 200k/(100k+200k) = 3.33V
+
+TX path (3.3V -> 5V): Direct connection
+  3.3V exceeds CMOS Vih (~2.0V), so no shifting needed
+
+Zero quiescent current when RDM6300 is unpowered
+"""
+
+import Resistor
+
+module UARTLevelShifter:
+    """Passive UART level shifter for 5V <-> 3.3V"""
+
+    # 3.3V side (MS24SF1)
+    signal lv_tx
+    signal lv_rx
+
+    # 5V side (RDM6300)
+    signal hv_tx
+    signal hv_rx
+
+    # Ground reference
+    signal gnd
+
+    # RX path: 5V -> 3.3V via voltage divider
+    # RDM6300 TX (5V) -> divider -> MS24SF1 RX (3.3V)
+    r_top = new Resistor
+    r_top.resistance = 100kohm +/- 5%
+    r_top.package = "R0402"
+
+    r_bottom = new Resistor
+    r_bottom.resistance = 200kohm +/- 5%
+    r_bottom.package = "R0402"
+
+    hv_tx ~ r_top.p1; r_top.p2 ~ lv_rx
+    lv_rx ~ r_bottom.p1; r_bottom.p2 ~ gnd
+
+    # TX path: 3.3V -> 5V direct connection
+    # 3.3V is above RDM6300's Vih threshold
+    lv_tx ~ hv_rx

@@ -1,0 +1,154 @@
+(footprint "MDD_Microdiode_Electronics_SS34:SMA_L4.3-W2.6-LS5.2-RD"
+    (layer "F.Cu")
+    (descr "")
+    (version 20241229)
+    (generator "faebryk")
+    (generator_version "v5")
+    (tedit "5DC5F6A4")
+    (property "Reference" "REF**"
+        (at 0 -4 0)
+        (layer "F.SilkS")
+        (hide no)
+        (uuid "8c91cab3-f369-4e60-92e3-32cac46959c9")
+        (effects
+            (font
+                (size 1 1)
+                (thickness 0.15)
+            )
+        )
+    )
+    (property "Value" "SMA_L4.3-W2.6-LS5.2-RD"
+        (at 0 4 0)
+        (layer "F.Fab")
+        (hide no)
+        (uuid "5e56620c-5c5c-4076-b261-2cffca1ec917")
+        (effects
+            (font
+                (size 1 1)
+                (thickness 0.15)
+            )
+        )
+    )
+    (property "checksum" "453d262092487107b8a9829e6de531c0fff76a1f2265778edaff89e4558f3753"
+        (at 0 0 0)
+        (layer "User.9")
+        (hide no)
+        (uuid "d486fa80-035d-495a-a1e4-a14e42a16663")
+        (effects
+            (font
+                (size 0.125 0.125)
+                (thickness 0.01875)
+            )
+            (hide yes)
+        )
+    )
+    (attr smd)
+    (fp_line
+        (start -0.88 -1.43)
+        (end -0.88 1.43)
+        (stroke
+            (width 0.15)
+            (type solid)
+        )
+        (layer "F.SilkS")
+        (uuid "fb4ac424-2b7a-42ac-b66c-d3bfba93f396")
+    )
+    (fp_line
+        (start -2.6 -1.43)
+        (end 2.6 -1.43)
+        (stroke
+            (width 0.15)
+            (type solid)
+        )
+        (layer "F.SilkS")
+        (uuid "2fc90696-f58e-4b75-ac94-a5014c5bdbfc")
+    )
+    (fp_line
+        (start 2.59 1.18)
+        (end 2.6 1.41)
+        (stroke
+            (width 0.15)
+            (type solid)
+        )
+        (layer "F.SilkS")
+        (uuid "ec05b854-893c-4d3d-a06e-ae66c41061e2")
+    )
+    (fp_line
+        (start 2.6 -1.43)
+        (end 2.6 -1.19)
+        (stroke
+            (width 0.15)
+            (type solid)
+        )
+        (layer "F.SilkS")
+        (uuid "8aea30b1-4d30-4fa5-a9cb-12921a9076b0")
+    )
+    (fp_line
+        (start -2.6 1.43)
+        (end 2.6 1.43)
+        (stroke
+            (width 0.15)
+            (type solid)
+        )
+        (layer "F.SilkS")
+        (uuid "2bffb040-4253-4cb4-987a-9ccf991086d5")
+    )
+    (fp_circle
+        (center -2.61 1.3)
+        (end -2.58 1.3)
+        (stroke
+            (width 0.06)
+            (type solid)
+        )
+        (fill no)
+        (layer "F.Fab")
+        (uuid "3d993c8b-ae4b-4806-ad58-3b5addc6e0df")
+    )
+    (fp_text user "%R"
+        (at 0 0 0)
+        (layer "F.Fab")
+        (uuid "5df20191-fce6-49ad-92e2-aeed9e2c75b8")
+        (effects
+            (font
+                (size 1 1)
+                (thickness 0.15)
+            )
+        )
+        (unlocked no)
+    )
+    (fp_text user "${REFERENCE}"
+        (at 0 -4 0)
+        (layer "F.SilkS")
+        (uuid "8c91cab3-f369-4e60-92e3-32cac46959c9")
+        (effects
+            (font
+                (size 1 1)
+                (thickness 0.15)
+            )
+        )
+        (unlocked no)
+    )
+    (pad "2" smd rect
+        (at 2.2 0 180)
+        (size 2 2)
+        (layers "F.Cu" "F.Paste" "F.Mask")
+        (uuid "2edf7b62-ffd9-4885-9300-08ef8823f30c")
+    )
+    (pad "1" smd rect
+        (at -2.2 0 180)
+        (size 2 2)
+        (layers "F.Cu" "F.Paste" "F.Mask")
+        (uuid "e84fb64b-5b6e-4f45-8ee6-998dc35c8008")
+    )
+    (model "${KIPRJMOD}/../../parts/MDD_Microdiode_Electronics_SS34/SMA_L4.3-W2.6-LS5.2-RD.step"
+        (offset
+            (xyz 0 0 0)
+        )
+        (scale
+            (xyz 1 1 1)
+        )
+        (rotate
+            (xyz 0 0 0)
+        )
+    )
+)

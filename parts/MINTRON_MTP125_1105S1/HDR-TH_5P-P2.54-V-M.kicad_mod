@@ -1,0 +1,177 @@
+(footprint "MINTRON_MTP125_1105S1:HDR-TH_5P-P2.54-V-M"
+    (layer "F.Cu")
+    (descr "")
+    (version 20241229)
+    (generator "faebryk")
+    (generator_version "v5")
+    (tedit "5DC5F6A4")
+    (property "Reference" "REF**"
+        (at 0 -4 0)
+        (layer "F.SilkS")
+        (hide no)
+        (uuid "5f17acd9-944c-43db-918e-f75892e59fec")
+        (effects
+            (font
+                (size 1 1)
+                (thickness 0.15)
+            )
+        )
+    )
+    (property "Value" "HDR-TH_5P-P2.54-V-M"
+        (at 0 4 0)
+        (layer "F.Fab")
+        (hide no)
+        (uuid "fa3533b9-2a41-42fe-be51-fdb489ed7550")
+        (effects
+            (font
+                (size 1 1)
+                (thickness 0.15)
+            )
+        )
+    )
+    (property "checksum" "2b86bd54480450f8d15e8bf8ff82a4cd00a9e89afd996297af161058876bde81"
+        (at 0 0 0)
+        (layer "User.9")
+        (hide no)
+        (uuid "7eaef8cf-6a9d-4fad-a93f-7ed1ea634e6d")
+        (effects
+            (font
+                (size 0.125 0.125)
+                (thickness 0.01875)
+            )
+            (hide yes)
+        )
+    )
+    (attr through_hole)
+    (fp_line
+        (start 6.35 -1.27)
+        (end 6.35 1.27)
+        (stroke
+            (width 0.25)
+            (type solid)
+        )
+        (layer "F.SilkS")
+        (uuid "352cd84f-9fba-4c25-ba58-3d7f7c7ff167")
+    )
+    (fp_line
+        (start 6.35 1.27)
+        (end -6.35 1.27)
+        (stroke
+            (width 0.25)
+            (type solid)
+        )
+        (layer "F.SilkS")
+        (uuid "a89c0227-6eee-4ba0-a10e-3e5fef853bf9")
+    )
+    (fp_line
+        (start -6.35 1.27)
+        (end -6.35 -1.27)
+        (stroke
+            (width 0.25)
+            (type solid)
+        )
+        (layer "F.SilkS")
+        (uuid "ba0e8572-9e6d-465b-bfeb-0fd82b1e8d75")
+    )
+    (fp_line
+        (start -6.35 -1.27)
+        (end 6.35 -1.27)
+        (stroke
+            (width 0.25)
+            (type solid)
+        )
+        (layer "F.SilkS")
+        (uuid "f9b976aa-342b-49a5-8944-c1928fcd5d51")
+    )
+    (fp_line
+        (start -3.79 -1.27)
+        (end -3.79 1.27)
+        (stroke
+            (width 0.25)
+            (type solid)
+        )
+        (layer "F.SilkS")
+        (uuid "da2f5dc4-8cd2-4677-a64f-5f5238f545ff")
+    )
+    (fp_circle
+        (center -6.35 1.27)
+        (end -6.32 1.27)
+        (stroke
+            (width 0.06)
+            (type solid)
+        )
+        (fill no)
+        (layer "F.Fab")
+        (uuid "986a12c4-6783-4bf3-8759-45bc8407e6f8")
+    )
+    (fp_text user "%R"
+        (at 0 0 0)
+        (layer "F.Fab")
+        (uuid "0ee914da-8d39-4557-872b-5dc5963ff846")
+        (effects
+            (font
+                (size 1 1)
+                (thickness 0.15)
+            )
+        )
+        (unlocked no)
+    )
+    (fp_text user "${REFERENCE}"
+        (at 0 -4 0)
+        (layer "F.SilkS")
+        (uuid "5f17acd9-944c-43db-918e-f75892e59fec")
+        (effects
+            (font
+                (size 1 1)
+                (thickness 0.15)
+            )
+        )
+        (unlocked no)
+    )
+    (pad "1" thru_hole rect
+        (at -5.08 0 0)
+        (size 1.7 1.7)
+        (drill 1.1000231999999999)
+        (layers "*.Cu" "*.Mask")
+        (uuid "9cf45e4d-1739-45ef-976c-df522edfea59")
+    )
+    (pad "2" thru_hole circle
+        (at -2.54 0 0)
+        (size 1.7 1.7)
+        (drill 1.1000231999999999)
+        (layers "*.Cu" "*.Mask")
+        (uuid "bc656edb-5c07-488f-9385-f0d67379ed2e")
+    )
+    (pad "3" thru_hole circle
+        (at 0 0 0)
+        (size 1.7 1.7)
+        (drill 1.1000231999999999)
+        (layers "*.Cu" "*.Mask")
+        (uuid "19be36cf-b5a2-468b-9b6a-f006362378b4")
+    )
+    (pad "4" thru_hole circle
+        (at 2.54 0 0)
+        (size 1.7 1.7)
+        (drill 1.1000231999999999)
+        (layers "*.Cu" "*.Mask")
+        (uuid "3f4d6577-2ff7-45c1-b582-f162bd12e131")
+    )
+    (pad "5" thru_hole circle
+        (at 5.08 0 0)
+        (size 1.7 1.7)
+        (drill 1.1000231999999999)
+        (layers "*.Cu" "*.Mask")
+        (uuid "1857ef66-7548-4d3c-8bc4-60c7073bef05")
+    )
+    (model "${KIPRJMOD}/../../parts/MINTRON_MTP125_1105S1/HDR-TH_5P-P2.54-M-LI-1X5P.step"
+        (offset
+            (xyz 0 0 0)
+        )
+        (scale
+            (xyz 1 1 1)
+        )
+        (rotate
+            (xyz 0 0 0)
+        )
+    )
+)

@@ -1,0 +1,167 @@
+(footprint "Advanced_Monolithic_Systems_AMS1117_3_3:SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR"
+    (layer "F.Cu")
+    (descr "")
+    (version 20241229)
+    (generator "faebryk")
+    (generator_version "v5")
+    (tedit "5DC5F6A4")
+    (property "Reference" "REF**"
+        (at 0 -6.3 0)
+        (layer "F.SilkS")
+        (hide no)
+        (uuid "bda698d3-e5cd-4991-aa9b-f03d204488e1")
+        (effects
+            (font
+                (size 1 1)
+                (thickness 0.15)
+            )
+        )
+    )
+    (property "Value" "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR"
+        (at 0 6.3 0)
+        (layer "F.Fab")
+        (hide no)
+        (uuid "5a86a3c1-956f-4f86-9c64-435b887000d5")
+        (effects
+            (font
+                (size 1 1)
+                (thickness 0.15)
+            )
+        )
+    )
+    (property "checksum" "2c10ddfab54e493a2361f5c982ccfb124b99a146119104b77385ae3f88dfb09f"
+        (at 0 0 0)
+        (layer "User.9")
+        (hide no)
+        (uuid "d3863e96-b6bf-4d28-ab27-1212dae9fa5d")
+        (effects
+            (font
+                (size 0.125 0.125)
+                (thickness 0.01875)
+            )
+            (hide yes)
+        )
+    )
+    (attr smd)
+    (fp_line
+        (start -1.57 3.33)
+        (end -1.57 -3.33)
+        (stroke
+            (width 0.15)
+            (type solid)
+        )
+        (layer "F.SilkS")
+        (uuid "910db2fa-a6a6-4680-add9-eea1f23c01cf")
+    )
+    (fp_line
+        (start -1.57 -3.33)
+        (end 1.37 -3.33)
+        (stroke
+            (width 0.15)
+            (type solid)
+        )
+        (layer "F.SilkS")
+        (uuid "db6cbfb0-68a7-438d-bd93-9ef8a733fb25")
+    )
+    (fp_line
+        (start 1.37 -3.33)
+        (end 1.37 3.33)
+        (stroke
+            (width 0.15)
+            (type solid)
+        )
+        (layer "F.SilkS")
+        (uuid "1ec38ae8-14b7-444e-844c-f2ed6225ec93")
+    )
+    (fp_line
+        (start 1.37 3.33)
+        (end -1.57 3.33)
+        (stroke
+            (width 0.15)
+            (type solid)
+        )
+        (layer "F.SilkS")
+        (uuid "e926d91b-dedf-4fe8-8328-4ec58a90ebaa")
+    )
+    (fp_circle
+        (center 3.4 3.25)
+        (end 3.43 3.25)
+        (stroke
+            (width 0.06)
+            (type solid)
+        )
+        (fill no)
+        (layer "F.Fab")
+        (uuid "61d13d59-b252-4e5d-9845-ab937f2b363f")
+    )
+    (fp_circle
+        (center 4.55 2.19)
+        (end 4.8 2.19)
+        (stroke
+            (width 0.5)
+            (type solid)
+        )
+        (fill no)
+        (layer "Cmts.User")
+        (uuid "1307f560-2e6d-4c8b-927c-172c827a72c5")
+    )
+    (fp_text user "%R"
+        (at 0 0 0)
+        (layer "F.Fab")
+        (uuid "bb0ae5c8-7289-497b-89a5-66dc54f4647f")
+        (effects
+            (font
+                (size 1 1)
+                (thickness 0.15)
+            )
+        )
+        (unlocked no)
+    )
+    (fp_text user "${REFERENCE}"
+        (at 0 -6.3 0)
+        (layer "F.SilkS")
+        (uuid "bda698d3-e5cd-4991-aa9b-f03d204488e1")
+        (effects
+            (font
+                (size 1 1)
+                (thickness 0.15)
+            )
+        )
+        (unlocked no)
+    )
+    (pad "1" smd rect
+        (at 2.97 2.3 0)
+        (size 2.5 1.1)
+        (layers "F.Cu" "F.Paste" "F.Mask")
+        (uuid "bedff248-8f1a-4fa8-8d80-b4389ca13eae")
+    )
+    (pad "2" smd rect
+        (at 2.97 0 0)
+        (size 2.5 1.1)
+        (layers "F.Cu" "F.Paste" "F.Mask")
+        (uuid "a7989cd7-85e1-4afa-8012-5ba0e88db782")
+    )
+    (pad "3" smd rect
+        (at 2.97 -2.3 0)
+        (size 2.5 1.1)
+        (layers "F.Cu" "F.Paste" "F.Mask")
+        (uuid "056d50fd-1108-4c27-965c-d8effd3367a3")
+    )
+    (pad "4" smd rect
+        (at -2.97 0 0)
+        (size 2.34 3.6)
+        (layers "F.Cu" "F.Paste" "F.Mask")
+        (uuid "ed553374-0761-4188-bccd-eaa8b86e25f2")
+    )
+    (model "${KIPRJMOD}/../../parts/Advanced_Monolithic_Systems_AMS1117_3_3/SOT-223-4P_L6.5-W3.5-H1.6-LS7.0-P2.30.step"
+        (offset
+            (xyz 0 0 0)
+        )
+        (scale
+            (xyz 1 1 1)
+        )
+        (rotate
+            (xyz 0 0 180)
+        )
+    )
+)

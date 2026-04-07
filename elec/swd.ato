@@ -1,0 +1,47 @@
+"""
+SWD Programming via Tag-Connect TC2030-NL
+Pogo-pin pads — no soldered connector, zero BOM cost
+Use TC2030-NL cable to flash firmware
+
+Pin 1: VCC    Pin 4: SWDCLK
+Pin 2: SWDIO  Pin 5: GND
+Pin 3: RESET  Pin 6: SWO (unused)
+"""
+
+#pragma experiment("TRAITS")
+import has_designator_prefix
+import is_atomic_part
+
+import ElectricPower
+
+component TC2030_package:
+    """Tag-Connect TC2030-NL SWD pogo pads"""
+
+    trait is_atomic_part<manufacturer="Tag-Connect", partnumber="TC2030-NL", footprint="TC2030-NL.kicad_mod", symbol="TC2030-NL.kicad_sym">
+    trait has_designator_prefix<prefix="J">
+
+    signal VCC ~ pin 1
+    signal SWDIO ~ pin 2
+    signal RESET ~ pin 3
+    signal SWDCLK ~ pin 4
+    signal GND ~ pin 5
+    pin 6
+
+
+module SWDHeader:
+    """SWD debug/programming via Tag-Connect pogo pads"""
+
+    header = new TC2030_package
+
+    # Interfaces
+    power = new ElectricPower
+    signal swdio
+    signal swdclk
+    signal reset
+
+    # Wiring
+    power.vcc ~ header.VCC
+    power.gnd ~ header.GND
+    swdio ~ header.SWDIO
+    swdclk ~ header.SWDCLK
+    reset ~ header.RESET

@@ -1,0 +1,45 @@
+"""
+AMS1117-3.3 LDO Regulator (Receiver Board)
+Advanced Monolithic Systems
+SOT-223, dropout ~1.1V
+Input: 5V USB -> Output: 3.3V for MS24SF1
+"""
+
+from "parts/Advanced_Monolithic_Systems_AMS1117_3_3/Advanced_Monolithic_Systems_AMS1117_3_3.ato" import Advanced_Monolithic_Systems_AMS1117_3_3_package
+
+import ElectricPower
+import Capacitor
+
+module LDO_AMS1117_3V3:
+    """3.3V LDO with input/output capacitors for USB-powered receiver"""
+
+    ldo = new Advanced_Monolithic_Systems_AMS1117_3_3_package
+
+    # Power interfaces
+    power_in = new ElectricPower
+    power_out = new ElectricPower
+
+    # Input wiring
+    power_in.vcc ~ ldo.VIN
+    power_in.gnd ~ ldo.GND
+
+    # Output wiring
+    power_out.vcc ~ ldo.VOUT
+    power_out.gnd ~ ldo.GND
+
+    # Common ground
+    power_in.gnd ~ power_out.gnd
+
+    # Input capacitor (10uF per AMS1117 datasheet)
+    c_in = new Capacitor
+    c_in.capacitance = 10uF +/- 20%
+    c_in.max_voltage = 16V
+    c_in.package = "C0805"
+    power_in ~ c_in.power
+
+    # Output capacitor (22uF per AMS1117 datasheet)
+    c_out = new Capacitor
+    c_out.capacitance = 22uF +/- 20%
+    c_out.max_voltage = 10V
+    c_out.package = "C0805"
+    power_out ~ c_out.power

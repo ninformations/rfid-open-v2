@@ -1,0 +1,64 @@
+"""
+RFID-LoRa Receiver Board
+At fuel dispenser, USB-C powered
+Communicates with automation software via USB serial (Meshtastic)
+Receives RFID data from Sender over LoRa and forwards to software
+
+Power architecture:
+  USB-C 5V -> AMS1117 LDO -> 3.3V -> MS24SF1
+
+Communication:
+  Automation Software <-> USB Serial (Meshtastic) <-> MS24SF1 <-> LoRa 868MHz
+
+Status outputs to automation software:
+  - tag_read: RFID tag ID detected
+  - tag_available: tag still present (continuous)
+  - tag_out_of_range: tag removed or sender unreachable
+"""
+
+from "elec/ms24sf1.ato" import MS24SF1
+from "elec/ldo_ams1117.ato" import LDO_AMS1117_3V3
+from "elec/usb_c.ato" import USBCConnector
+from "elec/led.ato" import StatusLED
+from "elec/swd.ato" import SWDHeader
+from "elec/antenna.ato" import AntennaConnector
+
+module ReceiverBoard:
+    """RFID-LoRa Receiver: USB-powered LoRa receiver with serial interface"""
+
+    # === Core Modules ===
+    mcu = new MS24SF1
+    ldo = new LDO_AMS1117_3V3
+    usb = new USBCConnector
+    led = new StatusLED
+    swd = new SWDHeader
+    antenna = new AntennaConnector
+
+    # === Power Chain ===
+    # USB-C 5V -> AMS1117 -> 3.3V -> MS24SF1
+    usb.power ~ ldo.power_in
+    ldo.power_out ~ mcu.power
+
+    # VBUS detection for nRF52840 USB stack
+    usb.power.vcc ~ mcu.usb_vbus.line
+
+    # === USB Data ===
+    # USB-C D+/D- -> MS24SF1 native USB (nRF52840)
+    usb.dp ~ mcu.usb_dp
+    usb.dm ~ mcu.usb_dm
+
+    # === Status LED ===
+    # GPIO P0.13 drives LED
+    mcu.gpio_led ~ led.input
+    led.power ~ mcu.power
+
+    # === SWD Programming Header ===
+    swd.swdio ~ mcu.swdio
+    swd.swdclk ~ mcu.swdclk
+    swd.reset ~ mcu.reset
+    swd.power ~ mcu.power
+
+    # === LoRa Antenna ===
+    # The MS24SF1 module has an internal IPEX connector for the LoRa antenna.
+    # The SMA connector connects via a short coax pigtail to the module's IPEX.
+    antenna.gnd ~ usb.power.gnd

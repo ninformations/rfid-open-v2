@@ -1,0 +1,178 @@
+(footprint "BAT_WIRELESS_BWSMA_KE_Z001:SMA-TH_BWSMA-KE-Z001"
+    (layer "F.Cu")
+    (descr "")
+    (version 20241229)
+    (generator "faebryk")
+    (generator_version "v5")
+    (tedit "5DC5F6A4")
+    (property "Reference" "REF**"
+        (at 0 -6.55 0)
+        (layer "F.SilkS")
+        (hide no)
+        (uuid "0d56f08e-4d71-459b-86d3-c9202b2b956d")
+        (effects
+            (font
+                (size 1 1)
+                (thickness 0.15)
+            )
+        )
+    )
+    (property "Value" "SMA-TH_BWSMA-KE-Z001"
+        (at 0 6.55 0)
+        (layer "F.Fab")
+        (hide no)
+        (uuid "d06029c9-848b-4803-bfdd-d3e539c9c28d")
+        (effects
+            (font
+                (size 1 1)
+                (thickness 0.15)
+            )
+        )
+    )
+    (property "checksum" "f393478debc54e13551f9a5fe93cafde00d6dfb0e8df734147092833ca0add4b"
+        (at 0 0 0)
+        (layer "User.9")
+        (hide no)
+        (uuid "8204b681-dd52-409e-8b73-5dccad8e5c28")
+        (effects
+            (font
+                (size 0.125 0.125)
+                (thickness 0.01875)
+            )
+            (hide yes)
+        )
+    )
+    (attr through_hole)
+    (fp_line
+        (start -1.32 3.25)
+        (end 1.31 3.25)
+        (stroke
+            (width 0.25)
+            (type solid)
+        )
+        (layer "F.SilkS")
+        (uuid "6201f91b-7638-4b84-bc73-a4d0f9842f65")
+    )
+    (fp_line
+        (start -3.25 -1.32)
+        (end -3.25 1.31)
+        (stroke
+            (width 0.25)
+            (type solid)
+        )
+        (layer "F.SilkS")
+        (uuid "2674bebf-90a0-411b-baa6-3903fd8c8044")
+    )
+    (fp_line
+        (start 1.31 -3.25)
+        (end -1.32 -3.25)
+        (stroke
+            (width 0.25)
+            (type solid)
+        )
+        (layer "F.SilkS")
+        (uuid "ac83fede-f881-40f5-a4e4-4c3ec97ee294")
+    )
+    (fp_line
+        (start 3.25 1.31)
+        (end 3.25 -1.32)
+        (stroke
+            (width 0.25)
+            (type solid)
+        )
+        (layer "F.SilkS")
+        (uuid "bb96a7b1-141c-4774-94e9-569917ba9af2")
+    )
+    (fp_circle
+        (center -3.25 3.25)
+        (end -3.22 3.25)
+        (stroke
+            (width 0.06)
+            (type solid)
+        )
+        (fill no)
+        (layer "F.Fab")
+        (uuid "1dcac205-7bd1-452e-bb5b-89bb51c46712")
+    )
+    (fp_circle
+        (center 0 0)
+        (end 0.21 0)
+        (stroke
+            (width 0.42)
+            (type solid)
+        )
+        (fill no)
+        (layer "F.Fab")
+        (uuid "123db47e-4374-4335-9a55-47b2f3e15da5")
+    )
+    (fp_text user "%R"
+        (at 0 0 0)
+        (layer "F.Fab")
+        (uuid "7a94da4b-db58-4fea-bb05-1b35f06c3d38")
+        (effects
+            (font
+                (size 1 1)
+                (thickness 0.15)
+            )
+        )
+        (unlocked no)
+    )
+    (fp_text user "${REFERENCE}"
+        (at 0 -6.55 0)
+        (layer "F.SilkS")
+        (uuid "0d56f08e-4d71-459b-86d3-c9202b2b956d")
+        (effects
+            (font
+                (size 1 1)
+                (thickness 0.15)
+            )
+        )
+        (unlocked no)
+    )
+    (pad "1" thru_hole circle
+        (at -2.55 2.55 0)
+        (size 2.2 2.2)
+        (drill 1.5000224)
+        (layers "*.Cu" "*.Mask")
+        (uuid "1fc4ca08-93e7-40f7-a3ab-7ceab7e92381")
+    )
+    (pad "2" thru_hole circle
+        (at -2.55 -2.55 0)
+        (size 2.2 2.2)
+        (drill 1.5000224)
+        (layers "*.Cu" "*.Mask")
+        (uuid "5575c428-6ee2-46f9-9ae8-34d0f2fa5c8b")
+    )
+    (pad "3" thru_hole circle
+        (at 2.55 -2.55 0)
+        (size 2.2 2.2)
+        (drill 1.5000224)
+        (layers "*.Cu" "*.Mask")
+        (uuid "72032178-7da9-4295-a014-617ca920f2dd")
+    )
+    (pad "4" thru_hole circle
+        (at 2.55 2.55 0)
+        (size 2.2 2.2)
+        (drill 1.5000224)
+        (layers "*.Cu" "*.Mask")
+        (uuid "3ee2ac2e-0d5a-497c-8af4-00e5a3ba5f29")
+    )
+    (pad "5" thru_hole circle
+        (at 0 0 0)
+        (size 2 2)
+        (drill 1.3500100000000002)
+        (layers "*.Cu" "*.Mask")
+        (uuid "e631b62c-5743-4c11-8be0-a62dba2568f9")
+    )
+    (model "${KIPRJMOD}/../../parts/BAT_WIRELESS_BWSMA_KE_Z001/SMA-TH_5P-L6.5-W6.5-H9.8_BWSMA-KE-Z001.step"
+        (offset
+            (xyz 0 0 0)
+        )
+        (scale
+            (xyz 1 1 1)
+        )
+        (rotate
+            (xyz 0 0 0)
+        )
+    )
+)

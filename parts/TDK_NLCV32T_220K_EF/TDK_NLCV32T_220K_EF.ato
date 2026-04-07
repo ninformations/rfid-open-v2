@@ -1,0 +1,18 @@
+#pragma experiment("TRAITS")
+import has_designator_prefix
+import has_part_picked
+import is_atomic_part
+import is_auto_generated
+
+component TDK_NLCV32T_220K_EF_package:
+    # This trait marks this file as auto-generated
+    # If you want to manually change it, remove the trait
+    trait is_auto_generated<system="ato_part", source="easyeda:C250233", date="2026-04-07T06:38:07.339465+00:00", checksum="66a51e48c15819ada4860fcc57e6984becededbd45b70787737cdeeee6e37595">
+
+    trait is_atomic_part<manufacturer="TDK", partnumber="NLCV32T-220K-EF", footprint="IND-SMD_L3.2-W2.5.kicad_mod", symbol="NLCV32T-220K-EF.kicad_sym", model="IND-SMD_L3.2-W2.5.step">
+    trait has_part_picked::by_supplier<supplier_id="lcsc", supplier_partno="C250233", manufacturer="TDK", partno="NLCV32T-220K-EF">
+    trait has_designator_prefix<prefix="L">
+
+    # pins
+    pin 2
+    pin 1

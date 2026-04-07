@@ -1,0 +1,23 @@
+"""Status LED with current-limiting resistor"""
+
+from "parts/Everlight_Elec_19_217_GHC_YR1S2_3T/Everlight_Elec_19_217_GHC_YR1S2_3T.ato" import Everlight_Elec_19_217_GHC_YR1S2_3T_package
+
+import Resistor
+import ElectricPower
+
+module StatusLED:
+    """LED with series resistor for 3.3V logic drive"""
+
+    led = new Everlight_Elec_19_217_GHC_YR1S2_3T_package
+
+    resistor = new Resistor
+    resistor.resistance = 1kohm +/- 5%
+    resistor.package = "R0402"
+
+    # Interface
+    power = new ElectricPower
+    signal input
+
+    # Wiring: GPIO -> resistor -> LED anode, LED cathode -> GND
+    input ~ resistor.p1; resistor.p2 ~ led.A
+    led.C ~ power.gnd

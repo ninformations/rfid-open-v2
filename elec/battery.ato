@@ -1,0 +1,20 @@
+"""Battery Connector for LiSOCl2 3.6V Cell (Sender Board)"""
+
+from "parts/Ckmtw_B_2100S02P_A110/Ckmtw_B_2100S02P_A110.ato" import Ckmtw_B_2100S02P_A110_package
+
+import ElectricPower
+
+component BatteryConnector_package from Ckmtw_B_2100S02P_A110_package:
+    """2-pin connector for LiSOCl2 battery"""
+    signal VCC ~ pin 1
+    signal GND ~ pin 2
+
+
+module BatteryConnector:
+    """LiSOCl2 battery connector with power interface"""
+
+    conn = new BatteryConnector_package
+
+    power = new ElectricPower
+    power.vcc ~ conn.VCC
+    power.gnd ~ conn.GND

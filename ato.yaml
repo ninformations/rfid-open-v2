@@ -5,8 +5,10 @@ paths:
   layout: ./layouts
 
 builds:
-  default:
-    entry: main.ato:App
+  sender:
+    entry: sender.ato:SenderBoard
+  receiver:
+    entry: receiver.ato:ReceiverBoard
 
 # This metadata is only required for publishing
 # Uncomment it and fill out the fields to publish your package

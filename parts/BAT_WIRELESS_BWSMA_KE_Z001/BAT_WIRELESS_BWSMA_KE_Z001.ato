@@ -1,0 +1,21 @@
+#pragma experiment("TRAITS")
+import has_designator_prefix
+import has_part_picked
+import is_atomic_part
+import is_auto_generated
+
+component BAT_WIRELESS_BWSMA_KE_Z001_package:
+    # This trait marks this file as auto-generated
+    # If you want to manually change it, remove the trait
+    trait is_auto_generated<system="ato_part", source="easyeda:C496549", date="2026-04-07T06:23:27.683325+00:00", checksum="5232d66a6f978cd47029fe28e552da6a0e89ad4a248fd4861c07f957565beba7">
+
+    trait is_atomic_part<manufacturer="BAT WIRELESS", partnumber="BWSMA-KE-Z001", footprint="SMA-TH_BWSMA-KE-Z001.kicad_mod", symbol="BWSMA-KE-Z001.kicad_sym", model="SMA-TH_5P-L6.5-W6.5-H9.8_BWSMA-KE-Z001.step">
+    trait has_part_picked::by_supplier<supplier_id="lcsc", supplier_partno="C496549", manufacturer="BAT WIRELESS", partno="BWSMA-KE-Z001">
+    trait has_designator_prefix<prefix="RF">
+
+    # pins
+    pin 1
+    pin 2
+    pin 3
+    pin 4
+    pin 5

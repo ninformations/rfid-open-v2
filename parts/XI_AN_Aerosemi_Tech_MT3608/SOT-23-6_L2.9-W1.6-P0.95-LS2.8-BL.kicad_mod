@@ -1,0 +1,170 @@
+(footprint "XI_AN_Aerosemi_Tech_MT3608:SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL"
+    (layer "F.Cu")
+    (descr "")
+    (version 20241229)
+    (generator "faebryk")
+    (generator_version "v5")
+    (tedit "5DC5F6A4")
+    (property "Reference" "REF**"
+        (at 0 -5.15 0)
+        (layer "F.SilkS")
+        (hide no)
+        (uuid "ed8484cd-c2c1-47e3-9609-6f875989e7cb")
+        (effects
+            (font
+                (size 1 1)
+                (thickness 0.15)
+            )
+        )
+    )
+    (property "Value" "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL"
+        (at 0 5.15 0)
+        (layer "F.Fab")
+        (hide no)
+        (uuid "49626ff3-65b7-440e-8a4b-076dfb4bf2b9")
+        (effects
+            (font
+                (size 1 1)
+                (thickness 0.15)
+            )
+        )
+    )
+    (property "checksum" "78ba169fba86bfeb3e7206f4cbcd2e5c64210c720469f9e093c042f605724f6a"
+        (at 0 0 0)
+        (layer "User.9")
+        (hide no)
+        (uuid "a6b3d2ae-5829-4fc3-9428-a6af96429fbe")
+        (effects
+            (font
+                (size 0.125 0.125)
+                (thickness 0.01875)
+            )
+            (hide yes)
+        )
+    )
+    (attr smd)
+    (fp_line
+        (start 1.54 0.89)
+        (end 1.54 -0.89)
+        (stroke
+            (width 0.15)
+            (type solid)
+        )
+        (layer "F.SilkS")
+        (uuid "f89b5da0-2b65-446d-b9e2-f68d26d7d5a5")
+    )
+    (fp_line
+        (start -1.54 0.89)
+        (end -1.54 -0.89)
+        (stroke
+            (width 0.15)
+            (type solid)
+        )
+        (layer "F.SilkS")
+        (uuid "1cab9f0d-cc9a-4a1c-a1eb-07eda9ba26cc")
+    )
+    (fp_circle
+        (center -1.46 1.4)
+        (end -1.43 1.4)
+        (stroke
+            (width 0.06)
+            (type solid)
+        )
+        (fill no)
+        (layer "F.Fab")
+        (uuid "c8ffc357-a9a6-4d86-a236-2714a34d77dd")
+    )
+    (fp_circle
+        (center -0.92 1.68)
+        (end -0.82 1.68)
+        (stroke
+            (width 0.2)
+            (type solid)
+        )
+        (fill no)
+        (layer "Cmts.User")
+        (uuid "56a4359d-14cf-4a32-943b-6fbc35da69cf")
+    )
+    (fp_circle
+        (center -1.67 1.3)
+        (end -1.52 1.3)
+        (stroke
+            (width 0.3)
+            (type solid)
+        )
+        (fill no)
+        (layer "F.SilkS")
+        (uuid "250c9186-9d4b-4c3a-9e69-a9e93f090bee")
+    )
+    (fp_text user "%R"
+        (at 0 0 0)
+        (layer "F.Fab")
+        (uuid "26958d1b-4547-4ed3-8669-ab3165ee3638")
+        (effects
+            (font
+                (size 1 1)
+                (thickness 0.15)
+            )
+        )
+        (unlocked no)
+    )
+    (fp_text user "${REFERENCE}"
+        (at 0 -5.15 0)
+        (layer "F.SilkS")
+        (uuid "ed8484cd-c2c1-47e3-9609-6f875989e7cb")
+        (effects
+            (font
+                (size 1 1)
+                (thickness 0.15)
+            )
+        )
+        (unlocked no)
+    )
+    (pad "1" smd rect
+        (at -0.95 1.15 0)
+        (size 0.53 1.07)
+        (layers "F.Cu" "F.Paste" "F.Mask")
+        (uuid "007f9b42-137b-405d-b1fe-dc52c6dd7b9f")
+    )
+    (pad "2" smd rect
+        (at 0 1.15 0)
+        (size 0.53 1.07)
+        (layers "F.Cu" "F.Paste" "F.Mask")
+        (uuid "304a9883-b74f-4c4b-a106-2d46f09dc4f0")
+    )
+    (pad "3" smd rect
+        (at 0.95 1.15 0)
+        (size 0.53 1.07)
+        (layers "F.Cu" "F.Paste" "F.Mask")
+        (uuid "ebf65363-2b50-47c0-8938-9863895b3d58")
+    )
+    (pad "4" smd rect
+        (at 0.95 -1.15 0)
+        (size 0.53 1.07)
+        (layers "F.Cu" "F.Paste" "F.Mask")
+        (uuid "504852a9-415d-4ec7-a9e1-e224a9e8c9a9")
+    )
+    (pad "5" smd rect
+        (at 0 -1.15 0)
+        (size 0.53 1.07)
+        (layers "F.Cu" "F.Paste" "F.Mask")
+        (uuid "e19a9e80-c7c4-4c27-a7cc-5043ef3fa77c")
+    )
+    (pad "6" smd rect
+        (at -0.95 -1.15 0)
+        (size 0.53 1.07)
+        (layers "F.Cu" "F.Paste" "F.Mask")
+        (uuid "fb6d4224-6d98-494f-85fd-10db16cf412f")
+    )
+    (model "${KIPRJMOD}/../../parts/XI_AN_Aerosemi_Tech_MT3608/SOT-23-6_L2.9-W1.6-H1.5-LS2.8-P0.95.step"
+        (offset
+            (xyz 0 0 0)
+        )
+        (scale
+            (xyz 1 1 1)
+        )
+        (rotate
+            (xyz 0 0 270)
+        )
+    )
+)

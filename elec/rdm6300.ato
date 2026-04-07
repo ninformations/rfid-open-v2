@@ -1,0 +1,71 @@
+"""
+RDM6300 125kHz RFID Reader Module
+Pinout from: github.com/gutierrezps/gtrzps-kicad-symbols
+
+10 logical pins + 3 NC physical pads on HW-205 module:
+  Pin 1: ANT1     Pin 6: TX (output)
+  Pin 2: ANT2     Pin 7: RX (input)
+  Pin 3: GND      Pin 8: NC (hidden pad)
+  Pin 4: 5V       Pin 9: GND
+  Pin 5: LED      Pin 10: GND
+
+Physical HW-205 module (40x20mm):
+  Top edge (right-aligned, 2 groups):
+    Group 1 [5 pins]: GND(3), 3V3(NC), C2CK(NC), C2D(NC), 5V(4)
+    Group 2 [3 pins]: GND(9), RX(7), TX(6)
+  Bottom edge: ANT1(1), ANT2(2) | GND(10), LED(5)
+"""
+
+#pragma experiment("TRAITS")
+import has_designator_prefix
+import is_atomic_part
+
+import ElectricPower
+
+component RDM6300_package:
+    """RDM6300 125kHz RFID Reader - matching gtrzps-kicad-symbols pinout"""
+
+    trait is_atomic_part<manufacturer="Generic", partnumber="RDM6300", footprint="RDM6300.kicad_mod", symbol="RDM6300.kicad_sym">
+    trait has_designator_prefix<prefix="U">
+
+    # Antenna
+    signal ANT1 ~ pin 1
+    signal ANT2 ~ pin 2
+
+    # Power
+    signal GND ~ pin 3
+    signal VCC ~ pin 4
+    GND ~ pin 9
+    GND ~ pin 10
+
+    # Data
+    signal TX ~ pin 6
+    signal RX ~ pin 7
+
+    # Other
+    signal LED_PIN ~ pin 5
+    pin 8
+
+    # Physical-only pads (not in library symbol, NC in our circuit)
+    pin 11
+    pin 12
+    pin 13
+
+
+module RDM6300:
+    """RDM6300 RFID reader with power and UART interfaces"""
+
+    reader = new RDM6300_package
+
+    # Power interface (5V)
+    power = new ElectricPower
+    power.vcc ~ reader.VCC
+    power.gnd ~ reader.GND
+
+    # UART signals (5V logic level)
+    signal tx ~ reader.TX
+    signal rx ~ reader.RX
+
+    # Antenna connections
+    signal ant1 ~ reader.ANT1
+    signal ant2 ~ reader.ANT2

@@ -1,0 +1,21 @@
+#pragma experiment("TRAITS")
+import has_designator_prefix
+import has_part_picked
+import is_atomic_part
+import is_auto_generated
+
+component MINTRON_MTP125_1105S1_package:
+    # This trait marks this file as auto-generated
+    # If you want to manually change it, remove the trait
+    trait is_auto_generated<system="ato_part", source="easyeda:C358687", date="2026-04-07T06:38:51.118809+00:00", checksum="45adbd2b55cf0268b42c195fc944575211459379dc48eb9e0110cbbeb90f6c04">
+
+    trait is_atomic_part<manufacturer="MINTRON", partnumber="MTP125-1105S1", footprint="HDR-TH_5P-P2.54-V-M.kicad_mod", symbol="MTP125-1105S1.kicad_sym", model="HDR-TH_5P-P2.54-M-LI-1X5P.step">
+    trait has_part_picked::by_supplier<supplier_id="lcsc", supplier_partno="C358687", manufacturer="MINTRON", partno="MTP125-1105S1">
+    trait has_designator_prefix<prefix="U">
+
+    # pins
+    pin 1
+    pin 2
+    pin 3
+    pin 4
+    pin 5

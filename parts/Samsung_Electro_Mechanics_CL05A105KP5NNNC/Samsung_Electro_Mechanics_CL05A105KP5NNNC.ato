@@ -1,0 +1,20 @@
+#pragma experiment("TRAITS")
+import has_designator_prefix
+import has_part_picked
+import is_atomic_part
+import is_auto_generated
+
+component Samsung_Electro_Mechanics_CL05A105KP5NNNC_package:
+    """1uF (105) ±10% 10V"""
+
+    # This trait marks this file as auto-generated
+    # If you want to manually change it, remove the trait
+    trait is_auto_generated<system="ato_part", source="easyeda:C14445", date="2026-04-07T06:38:12.460241+00:00", checksum="2c93d01e4004d7b5ab0645d19c420c72bf3d50902b3301c6ef7ae96076eb48af">
+
+    trait is_atomic_part<manufacturer="Samsung Electro-Mechanics", partnumber="CL05A105KP5NNNC", footprint="C0402.kicad_mod", symbol="CL05A105KP5NNNC.kicad_sym", model="C0402_L1.0-W0.5-H0.5.step">
+    trait has_part_picked::by_supplier<supplier_id="lcsc", supplier_partno="C14445", manufacturer="Samsung Electro-Mechanics", partno="CL05A105KP5NNNC">
+    trait has_designator_prefix<prefix="C">
+
+    # pins
+    pin 1
+    pin 2

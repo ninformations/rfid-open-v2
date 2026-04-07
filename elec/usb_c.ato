@@ -1,0 +1,54 @@
+"""
+USB-C Connector Module (Receiver Board)
+16-pin USB-C for USB 2.0: power + data
+CC1/CC2 pull-downs for UFP (sink) identification
+"""
+
+from "parts/SHOU_HAN_TYPE_C_16PIN_2MD_073/SHOU_HAN_TYPE_C_16PIN_2MD_073.ato" import SHOU_HAN_TYPE_C_16PIN_2MD_073_package
+
+import ElectricPower
+import Resistor
+import Capacitor
+
+module USBCConnector:
+    """USB-C connector with CC pull-downs and power filtering"""
+
+    conn = new SHOU_HAN_TYPE_C_16PIN_2MD_073_package
+
+    # Power from USB
+    power = new ElectricPower
+    power.vcc ~ conn.VBUS
+    power.gnd ~ conn.GND
+
+    # Shield to ground
+    conn.SHELL ~ conn.GND
+
+    # USB 2.0 data (both orientations tied together)
+    signal dp
+    signal dm
+
+    dp ~ conn.DP1
+    dp ~ conn.DP2
+    dm ~ conn.DN1
+    dm ~ conn.DN2
+
+    # CC pull-down resistors (5.1k to GND for UFP/sink identification)
+    r_cc1 = new Resistor
+    r_cc1.resistance = 5.1kohm +/- 1%
+    r_cc1.package = "R0402"
+
+    r_cc2 = new Resistor
+    r_cc2.resistance = 5.1kohm +/- 1%
+    r_cc2.package = "R0402"
+
+    conn.CC1 ~ r_cc1.p1; r_cc1.p2 ~ power.gnd
+    conn.CC2 ~ r_cc2.p1; r_cc2.p2 ~ power.gnd
+
+    # SBU pins not used - leave floating
+
+    # VBUS decoupling
+    c_vbus = new Capacitor
+    c_vbus.capacitance = 10uF +/- 20%
+    c_vbus.max_voltage = 10V
+    c_vbus.package = "C0805"
+    power ~ c_vbus.power

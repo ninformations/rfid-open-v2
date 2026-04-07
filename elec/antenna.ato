@@ -1,0 +1,30 @@
+"""SMA Antenna Connector for 868MHz LoRa"""
+
+#pragma experiment("TRAITS")
+import has_designator_prefix
+import is_atomic_part
+
+from "parts/BAT_WIRELESS_BWSMA_KE_Z001/BAT_WIRELESS_BWSMA_KE_Z001.ato" import BAT_WIRELESS_BWSMA_KE_Z001_package
+
+component SMAConnector from BAT_WIRELESS_BWSMA_KE_Z001_package:
+    """SMA edge-mount connector with named signals"""
+    signal rf ~ pin 1
+    signal gnd1 ~ pin 2
+    signal gnd2 ~ pin 3
+    signal gnd3 ~ pin 4
+    signal gnd4 ~ pin 5
+
+
+module AntennaConnector:
+    """SMA edge-mount antenna connector for 868MHz LoRa"""
+
+    sma = new SMAConnector
+
+    # Signal pin (center conductor, 50 ohm)
+    signal rf ~ sma.rf
+
+    # Ground (shield pins)
+    signal gnd ~ sma.gnd1
+    gnd ~ sma.gnd2
+    gnd ~ sma.gnd3
+    gnd ~ sma.gnd4

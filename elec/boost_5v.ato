@@ -1,0 +1,84 @@
+"""
+MT3608 Step-Up Boost Converter (Sender Board)
+XI'AN Aerosemi Tech
+3.6V battery input -> 5V output for RDM6300
+EN pin controlled by MS24SF1 GPIO for power switching
+Shutdown Iq: ~0.1uA
+"""
+
+from "parts/XI_AN_Aerosemi_Tech_MT3608/XI_AN_Aerosemi_Tech_MT3608.ato" import XI_AN_Aerosemi_Tech_MT3608_package
+from "parts/MDD_Microdiode_Electronics_SS34/MDD_Microdiode_Electronics_SS34.ato" import MDD_Microdiode_Electronics_SS34_package
+
+import ElectricPower
+import Capacitor
+import Resistor
+import Inductor
+
+module BoostConverter5V:
+    """MT3608-based 3.6V to 5V boost converter with enable control"""
+
+    ic = new XI_AN_Aerosemi_Tech_MT3608_package
+    diode = new MDD_Microdiode_Electronics_SS34_package
+
+    # Power interfaces
+    power_in = new ElectricPower
+    power_out = new ElectricPower
+
+    # Enable signal (HIGH = on, LOW = shutdown ~0.1uA)
+    signal enable
+
+    # Input wiring
+    power_in.vcc ~ ic.IN
+    power_in.gnd ~ ic.GND
+
+    # Enable pin
+    enable ~ ic.EN
+
+    # Boost inductor (22uH)
+    l1 = new Inductor
+    l1.inductance = 22uH +/- 20%
+    l1.package = "L1210"
+
+    # SW pin -> inductor -> input
+    power_in.vcc ~ l1.p1; l1.p2 ~ ic.SW
+
+    # Schottky diode (cathode to output, anode from SW)
+    ic.SW ~ diode.A
+    diode.K ~ power_out.vcc
+
+    # Common ground
+    power_in.gnd ~ power_out.gnd
+
+    # Feedback resistor divider
+    # Vout = 0.6V * (1 + R1/R2)
+    # For 5V: R1=220k, R2=30k -> Vout = 0.6*(1+220/30) = 5.0V
+    r_fb_top = new Resistor
+    r_fb_top.resistance = 220kohm +/- 1%
+    r_fb_top.package = "R0402"
+
+    r_fb_bottom = new Resistor
+    r_fb_bottom.resistance = 30kohm +/- 1%
+    r_fb_bottom.package = "R0402"
+
+    power_out.vcc ~ r_fb_top.p1; r_fb_top.p2 ~ ic.FB
+    ic.FB ~ r_fb_bottom.p1; r_fb_bottom.p2 ~ power_out.gnd
+
+    # Input capacitor (22uF)
+    c_in = new Capacitor
+    c_in.capacitance = 22uF +/- 20%
+    c_in.max_voltage = 10V
+    c_in.package = "C0805"
+    power_in ~ c_in.power
+
+    # Output capacitors (2x 22uF for ripple reduction)
+    c_out1 = new Capacitor
+    c_out1.capacitance = 22uF +/- 20%
+    c_out1.max_voltage = 10V
+    c_out1.package = "C0805"
+    power_out ~ c_out1.power
+
+    c_out2 = new Capacitor
+    c_out2.capacitance = 22uF +/- 20%
+    c_out2.max_voltage = 10V
+    c_out2.package = "C0805"
+    power_out ~ c_out2.power

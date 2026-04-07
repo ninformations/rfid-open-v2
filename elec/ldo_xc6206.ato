@@ -1,0 +1,45 @@
+"""
+XC6206P332MR 3.3V LDO Regulator (Sender Board)
+Torex Semiconductor
+SOT-23, Iq=1uA, dropout ~100mV
+Input: 3.6V LiSOCl2 battery -> Output: 3.3V for MS24SF1
+"""
+
+from "parts/Torex_Semicon_XC6206P332MR_G/Torex_Semicon_XC6206P332MR_G.ato" import Torex_Semicon_XC6206P332MR_G_package
+
+import ElectricPower
+import Capacitor
+
+module LDO_XC6206_3V3:
+    """3.3V LDO with input/output capacitors for battery-powered sender"""
+
+    ldo = new Torex_Semicon_XC6206P332MR_G_package
+
+    # Power interfaces
+    power_in = new ElectricPower
+    power_out = new ElectricPower
+
+    # Input wiring
+    power_in.vcc ~ ldo.Vin
+    power_in.gnd ~ ldo.GND
+
+    # Output wiring
+    power_out.vcc ~ ldo.Vout
+    power_out.gnd ~ ldo.GND
+
+    # Common ground
+    power_in.gnd ~ power_out.gnd
+
+    # Input capacitor (1uF per XC6206 datasheet)
+    c_in = new Capacitor
+    c_in.capacitance = 1uF +/- 20%
+    c_in.max_voltage = 10V
+    c_in.package = "C0402"
+    power_in ~ c_in.power
+
+    # Output capacitor (1uF per XC6206 datasheet)
+    c_out = new Capacitor
+    c_out.capacitance = 1uF +/- 20%
+    c_out.max_voltage = 10V
+    c_out.package = "C0402"
+    power_out ~ c_out.power
